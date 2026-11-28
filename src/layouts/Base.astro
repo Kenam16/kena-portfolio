@@ -10,7 +10,7 @@ import { person, description as siteDescription } from '../data/site';
 
 interface Props { title: string; description?: string; path?: string }
 const { title, description = siteDescription, path = '/' } = Astro.props;
-const site = Astro.site ?? new URL('https://kena-mesfin.vercel.app');
+const site = Astro.site ?? new URL('https://kena-portfolio-self.vercel.app');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
 const ld = {
