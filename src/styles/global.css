@@ -115,6 +115,11 @@ h3{font:800 clamp(1.3rem,2.1vw,1.7rem)/1.08 var(--f-display);letter-spacing:-.02
 .viz.shots .lyr{height:100%}
 .viz.shots .lyr:first-child .phone{transform:rotate(-6deg) translateY(4%)}
 .viz.shots .lyr:last-child .phone{transform:rotate(5deg)}
+.viz.shots:has(.browser){padding-block:24px}
+.viz.shots .browser{height:100%;width:fit-content}
+.viz.shots .browser img{height:calc(100% - 21px);width:auto;max-width:none}
+.viz.shots .lyr:first-child .browser{transform:rotate(-2deg)}
+.viz.shots .lyr:nth-child(2) .browser{transform:rotate(2deg) translateY(6%)}
 .ill-tag{position:absolute;left:.6rem;top:.6rem;z-index:2;font:500 .62rem/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;background:var(--ground);color:var(--muted);padding:.4em .55em;border-radius:3px}
 .strip{width:100%;height:42px;display:block;margin-bottom:.35rem}
 .sw-meta{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}

@@ -204,6 +204,7 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
 
 /* ---------- woven status strips ---------- */
 const PAT = {
+  zebegna: (c, r, p) => { const v = (c + p) % 8; return r === 2 ? 0 : v === 0 && (r === 1 || r === 3) ? 2 : -1; },
   agri: (c, r, p) => { const y = (r + Math.round(1.5 * Math.sin((c + p) * 0.5)) + 60) % 4; return y < 1 ? 3 : y === 2 ? 2 : -1; },
   menu: (c, r, p) => { if ((c + p) % 14 === 0) return 2; const a = (c >> 1) & 1, b = (r >> 1) & 1; return a && b ? 1 : a || b ? ((c + r) & 1 ? 1 : -1) : -1; },
   betlink: (c, r, p) => { const m = c % 10 < 5 ? c % 10 : 9 - (c % 10), v = (r - m + 120 + p) % 5; return v < 1 ? 0 : v === 2 ? 2 : -1; },

@@ -30,6 +30,41 @@ const TOOLS = 'Playwright for automated tests, JMeter for performance tests, and
 
 export const projects: Project[] = [
   {
+    slug: 'zebegna', kind: 'build', title: 'Zebegna',
+    cat: 'Founder project · Next.js · Supabase · Playwright',
+    status: 'Live · free to use, still growing', progress: 1,
+    summary: 'Automated website journey testing and monitoring. A real browser walks the important paths on a website, step by step with screenshots, and tells you the moment one breaks. In English, Amharic and Afaan Oromo.',
+    lede: 'Zebegna (ዘበኛ, “the watchman”) tests the journeys that matter on a website, like logging in, searching and paying, in a real browser, on a schedule, and reports every step as it happens.',
+    blocks: [
+      { h: 'The problem', p: 'A website can look fine while its checkout or login is quietly broken. Teams usually find out from angry customers, because testing every path by hand after every change takes too long.' },
+      { h: 'What it is for', p: 'Let anyone describe a customer journey once, without code, and have it checked automatically: on demand or every hour, with a clear answer when something breaks and the evidence to fix it.' },
+      { h: 'My role', p: 'Everything: product idea, design, architecture, development, security and testing. It brings together the two things I do, building software and testing it.' },
+      { h: 'What it does', size: 'wide', cols: true, list: [
+        'Journey builder without code: steps like “Click the Sign in button” and “Check the page says Welcome”, with templates',
+        'Runs in real headless Chrome, with a screenshot of every step',
+        'Live view: each run moves along a transit line, station by station',
+        'Honest results: passed, failed, timed out or error, and flaky when a retry passes',
+        'Plain-language failure reasons, a downloadable bug report and Playwright code export',
+        'Schedules from hourly to daily, with one email when a journey breaks and one when it recovers',
+        'Dashboard with pass rate, failing journeys and runs per day',
+        'A demo coffee shop with ready-made journeys, one with a planted bug',
+      ] },
+      { h: 'Security by design', size: 'wide', cols: true, list: [
+        'The test browser goes through a proxy that resolves addresses itself and refuses private, local and cloud-metadata networks',
+        'Test-account passwords are encrypted (AES-256-GCM) and never shown again',
+        'Schedules only run on websites the owner has verified (DNS record or meta tag)',
+        'Row-level security in the database, so one customer can never see another’s data',
+      ] },
+      { h: 'How I tested it', p: 'About a hundred automated tests: the database security rules run on a real Postgres, the address-safety rules, and the test runner itself driving real Chrome through logins, wrong passwords, missing buttons and blocked addresses. The demo journeys run end to end against the live site.' },
+      { h: 'Languages', p: 'The whole product, from the landing page to error messages and alert emails, in English, Amharic and Afaan Oromo.' },
+      { h: 'Technologies', p: 'Next.js and React on Vercel, Supabase (Postgres, auth, storage, pg_cron), Playwright with serverless Chromium, TypeScript, Zod and Vitest, built to run entirely on free tiers.' },
+      { h: 'Links', links: [{ label: 'Live: zebegna.vercel.app', href: 'https://zebegna.vercel.app' }, { label: 'Code on GitHub', href: `${GH}/zebegna` }] },
+      { h: 'Screens', size: 'full', gallery: [
+        { src: 'zebegna-landing', alt: 'Landing page: “Is your search working right now?”, with an animated test run of the demo shop', kind: 'web' },
+      ] },
+    ],
+  },
+  {
     slug: 'afripath', kind: 'build', title: 'AfriPath', ill: 'Agri',
     cat: 'AI · Machine learning · Agriculture · Ethiopia',
     status: 'Planned · planning and requirements definition', progress: 0.4, dash: true,
