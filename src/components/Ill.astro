@@ -1,0 +1,11 @@
+---
+import Agri from './ill/Agri.astro';
+import Menu from './ill/Menu.astro';
+import Gebya from './ill/Gebya.astro';
+import Drowsy from './ill/Drowsy.astro';
+import Ethio from './ill/Ethio.astro';
+interface Props { name: 'Agri' | 'Menu' | 'Gebya' | 'Drowsy' | 'Ethio'; uid: string }
+const { name, uid } = Astro.props;
+const C = { Agri, Menu, Gebya, Drowsy, Ethio }[name];
+---
+<C uid={uid} />

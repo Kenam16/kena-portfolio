@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import Ill from '../components/Ill.astro';
+import Shot from '../components/Shot.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import { projects, bySlug } from '../data/projects';
+import { person, journey, toolkit } from '../data/site';
+
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const cards = [
+  { slug: 'afripath', span: 7, wide: true, pat: 'agri', woven: 0.4, plan: true, chip: 'Planned', chipKind: 'planned', cat: 'AI · Machine learning · Agriculture' },
+  { slug: 'menu-pulse', span: 5, pat: 'menu', woven: 0.7, ongoing: true, chip: 'Ongoing', chipKind: 'ongoing' },
+  { slug: 'betlink', span: 5, pat: 'betlink', woven: 1, chip: 'Delivered', chipKind: 'done' },
+  { slug: 'betgebya', span: 7, wide: true, pat: 'gebya', woven: 1, chip: 'Live', chipKind: 'done' },
+  { slug: 'drowsiness-detector', span: 7, wide: true, pat: 'drowsy', woven: 1, chip: 'Built', chipKind: 'done' },
+  { slug: 'ethiofood-delivery', span: 5, pat: 'ethio', woven: 1, chip: 'Built', chipKind: 'done' },
+];
+const lijgo = bySlug('lijgo');
+const shots = (slug: string) => bySlug(slug).blocks.find((b) => b.gallery)!.gallery!;
+const areas = [
+  ['parents drivers admins', 'Functional testing, manual and automated'],
+  ['parents drivers admins', 'Regression testing'],
+  ['parents drivers admins', 'End-to-end workflows'],
+  ['admins drivers parents', 'User roles and permissions'],
+  ['drivers admins', 'Student transportation workflows'],
+  ['parents', 'Parent and family tracking'],
+  ['drivers parents', 'QR-code functionality'],
+  ['parents drivers admins', 'Account management and deletion'],
+  ['parents drivers admins', 'Security-conscious testing'],
+  ['parents drivers admins', 'Performance testing'],
+  ['parents drivers admins', 'Bug identification, documentation and reporting'],
+  ['parents drivers admins', 'Mobile and web application testing'],
+];
+const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="5" ry="6.5" fill="currentColor"/><circle cx="12" cy="6" r="2.6" fill="currentColor"/><path d="M7 10.5 3 7.5M7 14H2M7.5 17.5 4 20.5M17 10.5l4-3M17 14h5M16.5 17.5l3.5 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+---
+<Base title="Kena Mesfin · Full-stack developer and software QA engineer">
+<a class="skip" href="#about">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Kena Mesfin</a>
+    <nav class="links" aria-label="Sections"><a href="#journey">Journey</a><a href="#build">Build</a><a href="#test">Test</a><a href="#teach">Teach</a><a href="#contact">Contact</a></nav>
+    <button class="qa-toggle" id="qa-toggle" aria-pressed="false" type="button" aria-label="QA mode"><span class="sw" aria-hidden="true"></span><span class="lbl">QA mode</span><span class="qa-count">· <b id="bugn">0</b>/3</span></button>
+  </div>
+</header>
+
+<canvas id="thread" aria-hidden="true"></canvas>
+<div class="qa-grid" aria-hidden="true"></div>
+<div id="reticle" aria-hidden="true"><span>x 0  y 0</span></div>
+<div class="toast" role="status" id="toast"></div>
+
+<main>
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-ui">
+    <i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>
+    <p class="roles" data-a="p.roles · 3 identities"><span>Full-stack developer</span><span>Founder of WeCode</span><span>Software QA engineer</span></p>
+    <h1 class="sr">Kena Mesfin, full-stack developer and software QA engineer</h1>
+    <div class="hero-foot"><p class="tagline" data-a="expect(kena).toBuild().thenBreak()">I build software.<br />Then I try to break it.</p><p class="hint">Cross the threads</p></div>
+  </div>
+  <button class="bug" data-bug="0" style="right:12%;top:18%" aria-label="Hidden bug" tabindex="-1" set:html={bug} />
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>About</p>
+    <h2 data-a="h2 · max 19ch">I turn ideas into working software, then make sure it holds.</h2>
+    <p class="lede">I'm Kena Mesfin, a full-stack developer and software QA engineer based in Adama, Ethiopia. I design, build and ship web and mobile apps end to end, test other teams' apps before they reach the stores, and teach people to code. One person covering development and QA means fewer bugs reach production.</p>
+    <div class="strands">
+      <div class="strand" style="--c:var(--saffron)"><i></i><b>Build</b><span>Full-stack products from schema to deployment. React, Next.js, TypeScript, Node.js, PostgreSQL, Supabase, Vercel.</span></div>
+      <div class="strand" style="--c:var(--leaf)"><i></i><b>Test</b><span>Manual and automated testing across mobile and web: functional, regression, performance, security and release. Playwright, JMeter.</span></div>
+      <div class="strand" style="--c:var(--madder)"><i></i><b>Teach</b><span>Founded WeCode in Ambo in 2024. Programming fundamentals for more than 200 learners.</span></div>
+      <div class="strand" style="--c:var(--ink)"><i></i><b>Explore</b><span>AI training and evaluation work, computer vision, and early training in robotics and electronics.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="wrap">
+    <p class="eyebrow">Journey</p>
+    <h2>One thread, eight knots.</h2>
+    <p class="lede">Scroll, and the thread ties each milestone as you reach it. Each knot gives it a new colour.</p>
+    <ol class="steps">
+      {journey.map((j, i) => (
+        <li data-step class={i % 2 === 0 ? 'R' : ''}>
+          <div class="st">
+            <p class="kick">{j.when && <><b>{j.when}</b> · </>}{j.kick}</p>
+            <h3>{j.title}</h3>
+            <p>{j.text} {j.link && <a href={j.link.href}>{j.link.label}</a>}</p>
+          </div>
+          <i class="kc" data-knot data-c={j.c} data-fan={j.fan ? '' : undefined} data-dash={j.dash ? '' : undefined} aria-hidden="true"></i>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="saffron" aria-hidden="true"></i>Things I build</p>
+    <h2>Every project is a piece of cloth.</h2>
+    <p class="lede">The woven strip under each one shows how finished it is. I designed, built and tested every one of these myself, from the first idea to the last release.</p>
+    <div class="legend" aria-label="Status key"><span><i class="lg-plan"></i>Planned: the pattern is drawn, not woven</span><span><i class="lg-on"></i>Ongoing: still on the loom</span><span><i class="lg-done"></i>Built, live or delivered</span></div>
+    <div class="swatches">
+      {cards.map((k) => { const p = bySlug(k.slug); return (
+        <a class={`swatch${k.wide ? ' wide' : ''}`} style={`--span:${k.span}`} href={`/work/${p.slug}/`} data-case={p.slug} data-pat={k.pat} data-woven={k.woven} data-plan={k.plan ? '' : undefined} data-ongoing={k.ongoing ? '' : undefined}>
+          {p.ill
+            ? <span class="viz"><span class="ill-tag">Illustration</span><Ill name={p.ill} uid={`c-${p.slug}`} /></span>
+            : <span class="viz shots">{shots(p.slug).map((s, i) => <span class="lyr" style={`--d:${i ? 1.8 : 0.8}`}><Shot shot={s} decorative /></span>)}</span>}
+          <canvas class="strip" aria-hidden="true"></canvas>
+          <span class="sw-meta"><span class="chip" data-s={k.chipKind}>{k.chip}</span><span class="sw-cat">{k.cat ?? p.cat}</span></span>
+          <h3>{p.title}</h3>
+          <p>{p.summary}</p>
+          <span class="open">Open case study</span>
+        </a>
+      ); })}
+      <button class="bug" data-bug="1" style="right:1%;top:-26px" aria-label="Hidden bug" tabindex="-1" set:html={bug} />
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="test">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="onblue" aria-hidden="true"></i>Things I test</p>
+    <h2>I look for what breaks before your users do.</h2>
+    <p class="lede">Real apps with real users and several user roles each. I didn't build these platforms. I tested them end to end, working with each app's developers, and checked they were ready for Google Play and the App Store.</p>
+    <ul class="how" aria-label="How I test"><li>Manual testing</li><li>Automated tests · Playwright</li><li>Performance · JMeter</li><li>Security-conscious testing</li><li>Release readiness</li></ul>
+    <button class="qa-cta" type="button" data-qa-toggle>Turn on QA mode</button>
+    <div class="feature">
+      <div class="lj-vis" data-tilt>
+        <span class="lyr" style="--d:.6"><Shot shot={{ src: 'lijgo-web', kind: 'web', alt: 'LijGo website: school transport in Addis Ababa, with live GPS tracking, QR-verified handover and Fayda-checked drivers' }} /></span>
+        <span class="ph lyr" style="--d:1.8"><Shot shot={{ src: 'lijgo-app', kind: 'phone', alt: 'LijGo parent app during testing: the home-to-school route on a map of Addis Ababa and the step to create a student QR code' }} /></span>
+      </div>
+      <div>
+        <p class="file-no">{lijgo.cat}</p>
+        <h3>LijGo</h3>
+        <p>School transport in Addis Ababa that parents can see: live GPS tracking of the bus, a message when the child boards, QR-verified handover, Fayda-checked drivers and payment on Telebirr.</p>
+        <div class="rolemap" data-a="3 user groups · 1 platform">
+          <div class="roles3" role="group" aria-label="Show the testing that covered each user group">
+            <button type="button" data-role="parents" aria-pressed="false"><b>Parents and families</b>Follow the bus carrying their child.</button>
+            <button type="button" data-role="drivers" aria-pressed="false"><b>Drivers</b>Scan the student QR at pickup, take them to school, bring them back.</button>
+            <button type="button" data-role="admins" aria-pressed="false"><b>Companies and admins</b>Coordinate transportation across the system.</button>
+          </div>
+          <div class="hub"><b>LijGo platform</b><span>QR student identification · live trip tracking · account security · account deletion</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="areas-h">What I tested · pick a group to filter</p>
+        <ul class="areas" id="areas">{areas.map(([r, t]) => <li data-r={r}>{t}</li>)}</ul>
+        <a class="ghost" href="/work/lijgo/" data-case="lijgo">Open the full case file</a>
+      </div>
+    </div>
+    <div class="files">
+      {['selam-cars', 'sanao'].map((slug) => { const p = bySlug(slug); const g = shots(slug); return (
+        <a class="file" href={`/work/${slug}/`} data-case={slug}>
+          <span class="thumbs">{g.map((s, i) => <span class="lyr" style={`--d:${[1.6, 1.1, 0.7][i]}`}><Shot shot={s} decorative /></span>)}</span>
+          <span class="file-no">{p.cat}</span><b>{p.title}</b><span class="d">{p.summary}</span><span class="open">Open case file</span>
+        </a>
+      ); })}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teach">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="madder" aria-hidden="true"></i>Teaching</p>
+    <h2>The best test of what you know is teaching it.</h2>
+    <div class="teach">
+      <div>
+        <p class="mono" style="color:var(--muted)">Founder · 2024 · Ambo, Oromia</p>
+        <h3>WeCode</h3>
+        <p>I founded WeCode in Ambo in 2024 to teach programming fundamentals, and taught more than 200 learners through it. It is where I learned to lead, to explain hard ideas simply, and to build a community around learning.</p>
+        <ul class="took"><li>Teaching</li><li>Leadership</li><li>Community building</li><li>Communication</li></ul>
+      </div>
+      <div class="knots" data-a="canvas · 200 knots, one per learner">
+        <canvas aria-hidden="true"></canvas>
+        <p class="count"><b id="count">200+</b><span>learners taught<br />one knot each</span></p>
+        <button class="bug" data-bug="2" style="left:-14px;top:40%" aria-label="Hidden bug" tabindex="-1" set:html={bug} />
+      </div>
+    </div>
+    <div class="origin">
+      <p class="mono" style="color:var(--muted)">Where it started · 2021</p>
+      <div class="origin-t"><h3>STEM Foka</h3><p>I studied programming, robotics and electronics at STEM Foka. It was my first experience of putting software, hardware and hands-on problem-solving together, and the start of everything on this page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="toolkit">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>Toolkit</p>
+    <h2>The selvedge: what holds the edges together.</h2>
+    <div class="selvedge">
+      {toolkit.map((r) => <div class="row" style={`--c:var(--${r.c})`}><h3>{r.h}</h3><ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <p class="eyebrow"><i class="kmark" data-knot data-c="madder" data-end aria-hidden="true"></i>Contact</p>
+    <h2>Something to build, or something that needs testing?</h2>
+    <div class="contact">
+      <div>
+        <p class="lede">The thread ends here. Pick it up.</p>
+        <ul class="clinks">
+          <li><span class="mono">Email</span><span class="v"><a class="em" href={`mailto:${person.email}`}>{person.email}</a><button class="copy" type="button" data-copy={person.email}>Copy</button></span></li>
+          <li><span class="mono">Phone</span><span class="v"><a class="em" href={`tel:${person.phone}`}>{person.phoneDisplay}</a><button class="copy" type="button" data-copy={person.phone}>Copy</button></span></li>
+          <li><span class="mono">WhatsApp</span><a href={person.whatsapp} target="_blank" rel="noopener">{person.phoneDisplay}</a></li>
+          <li><span class="mono">Telegram</span><a href={person.telegram} target="_blank" rel="noopener">{person.telegramHandle}</a></li>
+          <li><span class="mono">LinkedIn</span><a href={person.linkedin} target="_blank" rel="noopener">linkedin.com/in/kenam16</a></li>
+          <li><span class="mono">GitHub</span><a href={person.github} target="_blank" rel="noopener">github.com/Kenam16</a></li>
+          <li><span class="mono">CV</span><a href={person.cv} download>Download PDF</a></li>
+          <li><span class="mono">Based in</span><span>{person.location} · working remotely</span></li>
+        </ul>
+      </div>
+      {formKey ? (
+        <form id="cform" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value={formKey} />
+          <input type="hidden" name="subject" value="New message from your portfolio" />
+          <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" />
+          <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required /></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required /></label>
+          <label for="c-msg">What are you working on?<textarea id="c-msg" name="message" required></textarea></label>
+          <button class="send" type="submit">Send message</button>
+          <p class="formnote" id="formnote" aria-live="polite"></p>
+        </form>
+      ) : (
+        <div class="nofrm">
+          <h3>Write to me directly</h3>
+          <p>Email or Telegram is the fastest way to reach me. I usually reply within a day.</p>
+          <a class="send" href={`mailto:${person.email}`}>Email Kena</a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Kena Mesfin · Full-stack developer · Software QA engineer</span><a href="#top">Back to top</a></div></footer>
+
+{projects.map((p) => <template id={`tpl-${p.slug}`} data-kind={p.kind}><CaseStudy project={p} uid={`d-${p.slug}`} /></template>)}
+<dialog class="case" id="case"><div class="case-in"><div class="wrap"><div class="case-top"><span class="mono" id="case-kind"></span><button class="case-close" type="button">Close</button></div><div id="case-body"></div></div></div></dialog>
+
+<script>
+  import '../scripts/main.ts';
+</script>
+</Base>

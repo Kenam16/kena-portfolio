@@ -1,0 +1,10 @@
+---
+import { SHOT_SIZE, type Shot } from '../data/projects';
+interface Props { shot: Shot; decorative?: boolean; eager?: boolean }
+const { shot, decorative = false, eager = false } = Astro.props;
+const { w, h } = SHOT_SIZE[shot.kind];
+const alt = decorative ? '' : shot.alt;
+---
+<span class={shot.kind === 'web' ? 'browser' : 'phone'}>
+  <img src={`/screens/${shot.src}.webp`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</span>

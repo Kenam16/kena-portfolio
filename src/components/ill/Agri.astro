@@ -1,0 +1,24 @@
+---
+const { uid = 'a' } = Astro.props;
+const rows = [[170,.55,24],[186,.75,30],[206,.95,38],[232,1.25,48]];
+const sprouts = [];
+rows.forEach(([y,s,step],ri)=>{const t=(y-154)/96,l=205-29*t-6,r=213+49*t+6;
+  for(let x=10+ri*7;x<400;x+=step){if(x>l&&x<r)continue;if(ri>1&&x>262)continue;sprouts.push({x,y,s})}});
+---
+<svg class="ill" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><g id={`ag-sp-${uid}`}><path d="M0 0V-13" stroke="var(--leaf)" stroke-width="2" fill="none"/><path d="M0-6q-8-1-10-10q9 0 10 10z" class="k-leaf"/><path d="M0-9q8-1 9-10q-9 1-9 10z" class="k-saf"/></g></defs>
+            <rect width="400" height="250" class="k-sky"/>
+            <g class="lyr" style="--d:.5"><g class="spin"><circle cx="330" cy="52" r="19" class="k-saf"/><path d="M330 22v-9M330 82v9M300 52h-9M360 52h9M309 31l-6-6M351 73l6 6M351 31l6-6M309 73l-6 6" stroke="var(--saffron)" stroke-width="3" stroke-linecap="round"/></g></g>
+            <g class="lyr" style="--d:.8"><ellipse cx="78" cy="44" rx="34" ry="13" class="k-pap"/><ellipse cx="100" cy="36" rx="22" ry="13" class="k-pap"/><g><rect class="drop k-leaf" x="64" y="60" width="3" height="7" rx="1.5"/><rect class="drop k-leaf" x="78" y="62" width="3" height="7" rx="1.5"/><rect class="drop k-leaf" x="92" y="58" width="3" height="7" rx="1.5"/><rect class="drop k-leaf" x="106" y="61" width="3" height="7" rx="1.5"/><rect class="drop k-leaf" x="120" y="59" width="3" height="7" rx="1.5"/></g></g>
+            <path d="M0 148Q90 108 190 138T400 124V250H0Z" class="k-leaf" opacity=".5"/>
+            <path d="M0 162Q200 138 400 158V250H0Z" class="k-leaf"/>
+            <path d="M176 250C192 212 214 186 205 154H213C230 186 250 214 262 250Z" class="k-soil"/>
+            <g>{sprouts.map((p)=> <g transform={`translate(${p.x} ${p.y}) scale(${p.s})`}><use href={`#ag-sp-${uid}`} class="sway"/></g>)}</g>
+            <g class="lyr" style="--d:1.8"><rect x="272" y="108" width="104" height="128" rx="12" class="k-frame"/><rect x="278" y="116" width="92" height="112" rx="7" class="k-pap"/>
+              <text x="286" y="133" font-size="9" class="t-frame">Top 3 crops</text>
+              <circle cx="291" cy="148" r="5" class="k-leaf"/><rect x="301" y="145" width="56" height="6" rx="3" class="k-leaf"/>
+              <circle cx="291" cy="165" r="5" class="k-saf"/><rect x="301" y="162" width="42" height="6" rx="3" class="k-saf"/>
+              <circle cx="291" cy="182" r="5" class="k-mad"/><rect x="301" y="179" width="30" height="6" rx="3" class="k-mad"/>
+              <text x="286" y="203" font-size="7" class="t-frame">Oromoo · አማርኛ · EN</text>
+              <path d="M286 214h62" stroke="var(--leaf)" stroke-width="3" stroke-dasharray="4 4" class="beam"/></g>
+          </svg>

@@ -1,0 +1,26 @@
+---
+import type { Project } from '../data/projects';
+import Ill from './Ill.astro';
+import Shot from './Shot.astro';
+interface Props { project: Project; uid: string; page?: boolean }
+const { project: c, uid, page = false } = Astro.props;
+const Title = page ? 'h1' : 'h2';
+---
+<p class="mono">{c.cat}</p>
+<Title class="case-title" id={`title-${uid}`}>{c.title}</Title>
+<p class="lede">{c.lede}</p>
+{c.kind === 'build'
+  ? <div class="status"><span class={`bar${c.dash ? ' dash' : ''}`}><i style={`--p:${Math.round((c.progress ?? 1) * 100)}%`}></i></span><span>{c.status}</span></div>
+  : <p class="notmine">{c.notmine}</p>}
+<div class="blocks">
+  {c.blocks.map((b) => (
+    <section class={`blk ${b.size ?? ''} ${b.cols ? 'cols' : ''}`}>
+      <h3>{b.h}</h3>
+      {b.p && <p>{b.p}</p>}
+      {b.list && <ul>{b.list.map((x) => <li>{x}</li>)}</ul>}
+      {b.links && <p>{b.links.map((l, i) => <>{i > 0 && <br />}<a href={l.href} target="_blank" rel="noopener">{l.label}</a></>)}</p>}
+      {b.gallery && <div class="gal">{b.gallery.map((s) => <figure><Shot shot={s} /><figcaption>{s.alt}</figcaption></figure>)}</div>}
+      {b.ill && c.ill && <><div class="gal-ill"><Ill name={c.ill} uid={uid} /></div><p class="ill-note">Illustration, not a product screenshot.</p></>}
+    </section>
+  ))}
+</div>
