@@ -106,7 +106,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         <a class={`swatch${k.wide ? ' wide' : ''}`} style={`--span:${k.span}`} href={`/work/${p.slug}/`} data-case={p.slug} data-pat={k.pat} data-woven={k.woven} data-plan={k.plan ? '' : undefined} data-ongoing={k.ongoing ? '' : undefined}>
           {p.ill
             ? <span class="viz"><span class="ill-tag">Illustration</span><Ill name={p.ill} uid={`c-${p.slug}`} /></span>
-            : <span class="viz shots">{shots(p.slug).map((s, i) => <span class="lyr" style={`--d:${i ? 1.8 : 0.8}`}><Shot shot={s} decorative /></span>)}</span>}
+            : <span class="viz shots">{shots(p.slug).slice(0, 2).map((s, i) => <span class="lyr" style={`--d:${i ? 1.8 : 0.8}`}><Shot shot={s} decorative /></span>)}</span>}
           <canvas class="strip" aria-hidden="true"></canvas>
           <span class="sw-meta"><span class="chip" data-s={k.chipKind}>{k.chip}</span><span class="sw-cat">{k.cat ?? p.cat}</span></span>
           <h3>{p.title}</h3>
