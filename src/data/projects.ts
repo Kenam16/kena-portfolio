@@ -61,6 +61,7 @@ export const projects: Project[] = [
       { h: 'Links', links: [{ label: 'Live: zebegna.vercel.app', href: 'https://zebegna.vercel.app' }, { label: 'Code on GitHub', href: `${GH}/zebegna` }] },
       { h: 'Screens', size: 'full', gallery: [
         { src: 'zebegna-landing', alt: 'Landing page: “Is your search working right now?”, with an animated test run of the demo shop', kind: 'web' },
+        { src: 'zebegna-run-passed', alt: 'A real run on the live site: all 11 steps passed, each with its own screenshot', kind: 'web' },
       ] },
     ],
   },
