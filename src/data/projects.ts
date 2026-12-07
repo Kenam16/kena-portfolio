@@ -30,7 +30,7 @@ const TOOLS = 'Playwright for automated tests, JMeter for performance tests, and
 
 export const projects: Project[] = [
   {
-    slug: 'zebegna', kind: 'build', title: 'Zebegna',
+    slug: 'zebegna', kind: 'build', tone: 'saffron', title: 'Zebegna',
     cat: 'Founder project · Next.js · Supabase · Playwright',
     status: 'Live · free to use, still growing', progress: 1,
     summary: 'Automated website journey testing and monitoring. A real browser walks the important paths on a website, step by step with screenshots, and tells you the moment one breaks. In English, Amharic and Afaan Oromo.',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'waph', kind: 'build', title: 'WAPh',
+    slug: 'waph', kind: 'build', tone: 'madder', title: 'WAPh',
     cat: 'Progressive web app · React · Supabase · Cloudflare',
     status: 'Live · look around as a guest, no account needed', progress: 1,
     summary: 'The digital system of the Saint Paul Congregation: members, groups, learning, hymns, contributions, letters, elections and reports in one installable app. In Afaan Oromo, Amharic and English, with the Ethiopian calendar.',
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'afripath', kind: 'build', title: 'AfriPath', ill: 'Agri',
+    slug: 'afripath', kind: 'build', tone: 'leaf', title: 'AfriPath', ill: 'Agri',
     cat: 'AI · Machine learning · Agriculture · Ethiopia',
     status: 'Planned · planning and requirements definition', progress: 0.4, dash: true,
     summary: 'An agricultural intelligence system for Ethiopian farmers, in Afan Oromo, Amharic and English.',
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'menu-pulse', kind: 'build', title: 'Menu Pulse', ill: 'Menu',
+    slug: 'menu-pulse', kind: 'build', tone: 'clay', title: 'Menu Pulse', ill: 'Menu',
     cat: 'Next.js · React Native · Supabase',
     status: 'Ongoing', progress: 0.7,
     summary: 'QR menus, ordering and staff workflows for Ethiopian restaurants, hotels and cafés.',
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'betlink', kind: 'build', title: 'BetLink',
+    slug: 'betlink', kind: 'build', tone: 'saffron', title: 'BetLink',
     cat: 'Freelance · Python · Telegram · Android',
     status: 'Delivered · sold to a private client', progress: 1,
     summary: "Ethiopia's rental marketplace on Telegram, web and Android, connecting landlords with renters. Built from concept to deployment and sold to a private client.",
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'betgebya', kind: 'build', title: 'BetGebya', ill: 'Gebya',
+    slug: 'betgebya', kind: 'build', tone: 'leaf', title: 'BetGebya', ill: 'Gebya',
     cat: 'Full-stack · Real-time marketplace',
     status: 'Live · deployed on Vercel', progress: 1,
     summary: 'A local marketplace where people post items and buyers browse, search and call sellers directly. Listings update live for everyone.',
@@ -174,7 +174,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'drowsiness-detector', kind: 'build', title: 'Drowsiness Detector', ill: 'Drowsy',
+    slug: 'drowsiness-detector', kind: 'build', tone: 'madder', title: 'Drowsiness Detector', ill: 'Drowsy',
     cat: 'AI · Computer vision',
     status: 'Built · open source', progress: 1,
     summary: "Watches a driver's face in real time and raises an alert on eye closure or repeated yawning, to help prevent accidents.",
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'ethiofood-delivery', kind: 'build', title: 'EthioFood Delivery', ill: 'Ethio',
+    slug: 'ethiofood-delivery', kind: 'build', tone: 'clay', title: 'EthioFood Delivery', ill: 'Ethio',
     cat: 'Java · Desktop',
     status: 'Built', progress: 1,
     summary: 'A food-delivery desktop app in Java Swing, with a 40 ETB delivery fee.',
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'lijgo', kind: 'qa', title: 'LijGo',
+    slug: 'lijgo', kind: 'qa', tone: 'test', title: 'LijGo',
     cat: 'Case file 01 · Mobile, web and system testing',
     summary: 'School transport in Addis Ababa that parents can see, tested end to end across three user roles.',
     lede: 'School transport in Addis Ababa that parents can see. LijGo connects parents and families, drivers, and transportation companies around the daily trip between home and school.',
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'selam-cars', kind: 'qa', title: 'Selam Cars',
+    slug: 'selam-cars', kind: 'qa', tone: 'test', title: 'Selam Cars',
     cat: 'Case file 02 · Marketplace testing',
     summary: 'Renting, buying, selling and listing cars in Addis Ababa, all in one app.',
     lede: 'An automotive platform in Addis Ababa that brings renting, buying, selling and listing cars together in one app.',
@@ -237,7 +237,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'sanao', kind: 'qa', title: 'Sanao',
+    slug: 'sanao', kind: 'qa', tone: 'test', title: 'Sanao',
     cat: 'Case file 03 · Health technology',
     summary: 'Natural remedies explained simply, an AI symptom chat and personal health tracking.',
     lede: 'A health app that explains natural remedies simply, lets people describe a symptom to an AI chat, and tracks their wellness over time.',

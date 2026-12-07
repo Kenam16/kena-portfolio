@@ -55,19 +55,19 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
 /* ---------- hero: the woven name ---------- */
 (function () {
   const el = $('.hero'), cv = $('canvas', el), g = cv.getContext('2d');
-  const FAM = '"Bricolage Grotesque Variable","Bricolage Grotesque","Instrument Sans",system-ui,sans-serif';
+  const FAM = '"Montserrat Alternates",system-ui,sans-serif';
   let w = 0, h = 0, sp = 10, rh = 6, cols = 0, rows = 0, th = [], cells = [[], [], [], []], reveal = RM ? 1 : 0, ghost = -0.3, acc = 0;
   const P = { x: 0, y: 0, in: false };
   function build() {
     [w, h] = fit(cv); if (!w) return;
-    sp = clamp(w / 100, 6.5, 12); cols = Math.floor(w / sp); sp = w / cols; rh = sp * 0.6; rows = Math.floor(h / rh);
+    sp = clamp(w / 124, 5, 12); cols = Math.floor(w / sp); sp = w / cols; rh = sp * 0.6; rows = Math.floor(h / rh);
     th = Array.from({ length: cols }, (_, i) => ({ x: (i + 0.5) * sp, d: 0, v: 0, dd: 0, py: h * 0.45, grab: false, side: 0 }));
     const oc = document.createElement('canvas'); oc.width = cols; oc.height = rows;
     const o = oc.getContext('2d', { willReadFrequently: true });
     o.setTransform(1 / sp, 0, 0, 1 / rh, 0, 0); o.font = '800 100px ' + FAM;
-    const fs = Math.min(100 * (w * 0.86) / o.measureText('MESFIN').width, h * 0.27);
+    const fs = Math.min(100 * (w * 0.86) / o.measureText('Mesfin').width, h * 0.3);
     o.font = `800 ${fs}px ${FAM}`; o.textAlign = 'center';
-    const b1 = h * 0.37 - 0.11 * fs; o.fillText('KENA', w / 2, b1); o.fillText('MESFIN', w / 2, b1 + 0.94 * fs);
+    const b1 = h * 0.385 - 0.12 * fs; o.fillText('Kena', w / 2, b1); o.fillText('Mesfin', w / 2, b1 + 0.9 * fs);
     const d = o.getImageData(0, 0, cols, rows).data; cells = [[], [], [], []];
     const half = Math.max(2, Math.round(rows * 0.026)), bn = half * 2 + 1, b0 = Math.round(rows * 0.705) - half;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -190,7 +190,7 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
     if (ci > 0 && ci < n) {
       const e = ci - 1, f = clamp((cut - Y[e]) / Math.max(1e-3, Y[e + 1] - Y[e]), 0, 1), x = X[e] + OX[e] + (X[e + 1] - X[e]) * f, y = cut - sy;
       const ang = Math.atan2(Y[e + 1] - Y[e], X[e + 1] + OX[e + 1] - (X[e] + OX[e]));
-      if (y > 0 && y < vh) { g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = T.ink; g.beginPath(); g.moveTo(-14, 0); g.quadraticCurveTo(0, -4, 18, 0); g.quadraticCurveTo(0, 4, -14, 0); g.fill(); g.restore(); }
+      if (y > 0 && y < vh) { g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = T.ink; g.beginPath(); g.moveTo(-14, 0); g.quadraticCurveTo(0, -4, 18, 0); g.quadraticCurveTo(0, 4, -14, 0); g.fill(); g.strokeStyle = T.ground; g.lineWidth = 1; g.stroke(); g.restore(); }
     }
   }
   addEventListener('pointermove', (e) => { P.x = e.clientX; P.y = e.clientY; P.in = e.pointerType === 'mouse'; }, { passive: true });
@@ -273,15 +273,14 @@ $$('.swatch').forEach((sw) => {
 
 /* ---------- case-study dialog (links still work without JS) ---------- */
 (function () {
-  const dlg = $('#case'), body = $('#case-body'), kind = $('#case-kind'), closeBtn = $('.case-close', dlg);
+  const dlg = $('#case'), body = $('#case-body'), closeBtn = $('.case-close', dlg);
   let opener = null, closing = false, pushed = false;
   const home = location.pathname;
   const clipOf = (r) => `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px)`;
   function open(slug, from) {
     const tpl = document.getElementById('tpl-' + slug); if (!tpl) return false;
     opener = from;
-    dlg.className = 'case' + (tpl.dataset.kind === 'qa' ? ' qa' : '');
-    kind.textContent = tpl.dataset.kind === 'qa' ? 'Things I test' : 'Things I build';
+    dlg.dataset.tone = tpl.dataset.tone;
     body.replaceChildren(tpl.content.cloneNode(true));
     dlg.setAttribute('aria-labelledby', 'title-d-' + slug);
     dlg.showModal(); document.documentElement.style.overflow = 'hidden'; $('.case-in', dlg).scrollTop = 0;
@@ -314,6 +313,22 @@ $$('.swatch').forEach((sw) => {
     if (open(a.dataset.case, a)) { e.preventDefault(); history.pushState({ case: a.dataset.case }, '', a.getAttribute('href')); pushed = true; }
   });
   void home;
+})();
+
+/* ---------- the magnifying glass over the tested apps ---------- */
+(function () {
+  const box = $('[data-insp]'), lens = $('.lens', box), glass = $('.lens-glass', box), Z = 1.75;
+  const copy = $('.stage', box).cloneNode(true); $$('img', copy).forEach((i) => (i.alt = '')); glass.append(copy);
+  let w = 0, h = 0, R = 0, x = 0, y = 0, first = true; const P = { x: 0, y: 0, in: false };
+  const put = () => { lens.style.transform = `translate(${x - R}px,${y - R}px)`; copy.style.transform = `translate(${R - x * Z}px,${R - y * Z}px) scale(${Z})`; };
+  new ResizeObserver(() => { w = box.clientWidth; h = box.clientHeight; R = glass.clientWidth / 2; copy.style.width = w + 'px'; copy.style.height = h + 'px'; if (RM || first) { x = w * 0.62; y = h * 0.42; first = false; } put(); }).observe(box);
+  box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); P.x = e.clientX - r.left; P.y = e.clientY - r.top; P.in = true; });
+  box.addEventListener('pointerleave', () => (P.in = false)); box.addEventListener('pointercancel', () => (P.in = false));
+  if (RM) return;
+  register(box, { frame(dt, t) {
+    const tx = P.in ? P.x : w * (0.5 + 0.3 * Math.sin(t * 0.5)), ty = P.in ? P.y : h * (0.48 + 0.26 * Math.sin(t * 0.83 + 1)), k = 1 - Math.exp(-dt * (P.in ? 14 : 2.5));
+    x += (tx - x) * k; y += (ty - y) * k; put();
+  } });
 })();
 
 /* ---------- LijGo role filter ---------- */

@@ -33,6 +33,13 @@ const areas = [
   ['parents drivers admins', 'Bug identification, documentation and reporting'],
   ['parents drivers admins', 'Mobile and web application testing'],
 ];
+const how = [
+  ['Manual', 'By hand, on real devices', 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5ZM10.5 18.5h3'],
+  ['Automated', 'Repeatable runs with Playwright', 'M20 12a8 8 0 1 1-2.6-5.9M20.5 3v4.5H16M10 9l5 3-5 3Z'],
+  ['Performance', 'Load tests with JMeter', 'M4 18a9 9 0 1 1 16 0M12 14l4-5M12 14h.01'],
+  ['Security', 'Roles, permissions and accounts', 'M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6ZM8.5 12l2.5 2.5 4.5-5'],
+  ['Release', 'Ready for Google Play and the App Store', 'M12 3v12M7 8l5-5 5 5M4 15v4.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V15'],
+];
 const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="5" ry="6.5" fill="currentColor"/><circle cx="12" cy="6" r="2.6" fill="currentColor"/><path d="M7 10.5 3 7.5M7 14H2M7.5 17.5 4 20.5M17 10.5l4-3M17 14h5M16.5 17.5l3.5 3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 ---
 <Base title="Kena Mesfin · Full-stack developer and software QA engineer">
@@ -57,7 +64,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
     <i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>
     <p class="roles" data-a="p.roles · 3 identities"><span>Full-stack developer</span><span>Founder of WeCode</span><span>Software QA engineer</span></p>
     <h1 class="sr">Kena Mesfin, full-stack developer and software QA engineer</h1>
-    <div class="hero-foot"><p class="tagline" data-a="expect(kena).toBuild().thenBreak()">I build software.<br />Then I try to break it.</p><p class="hint">Cross the threads</p></div>
+    <div class="hero-foot"><p class="tagline" data-a="expect(kena).toBuild().thenBreak()">I build software.<br /><b>Then I try to break it.</b></p><p class="hint">Cross the threads</p></div>
   </div>
   <button class="bug" data-bug="0" style="right:12%;top:18%" aria-label="Hidden bug" tabindex="-1" set:html={bug} />
 </section>
@@ -65,7 +72,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 <section class="sec" id="about">
   <div class="wrap">
     <p class="eyebrow"><i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>About</p>
-    <h2 data-a="h2 · max 19ch">I turn ideas into working software, then make sure it holds.</h2>
+    <h2 data-a="h2 · max 19ch">I turn ideas into working software, <b>then make sure it holds.</b></h2>
     <p class="lede">I'm Kena Mesfin, a full-stack developer and software QA engineer based in Adama, Ethiopia. I design, build and ship web and mobile apps end to end, test other teams' apps before they reach the stores, and teach people to code. One person covering development and QA means fewer bugs reach production.</p>
     <div class="strands">
       <div class="strand" style="--c:var(--saffron)"><i></i><b>Build</b><span>Full-stack products from schema to deployment. React, Next.js, TypeScript, Node.js, PostgreSQL, Supabase, Vercel.</span></div>
@@ -79,7 +86,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 <section class="sec" id="journey">
   <div class="wrap">
     <p class="eyebrow">Journey</p>
-    <h2>One thread, eight knots.</h2>
+    <h2>One thread, <b>eight knots.</b></h2>
     <p class="lede">Scroll, and the thread ties each milestone as you reach it. Each knot gives it a new colour.</p>
     <ol class="steps">
       {journey.map((j, i) => (
@@ -99,7 +106,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 <section class="sec" id="build">
   <div class="wrap">
     <p class="eyebrow"><i class="kmark" data-knot data-c="saffron" aria-hidden="true"></i>Things I build</p>
-    <h2>Every project is a piece of cloth.</h2>
+    <h2>Every project is <b>a piece of cloth.</b></h2>
     <p class="lede">The woven strip under each one shows how finished it is. I designed, built and tested every one of these myself, from the first idea to the last release.</p>
     <div class="legend" aria-label="Status key"><span><i class="lg-plan"></i>Planned: the pattern is drawn, not woven</span><span><i class="lg-on"></i>Ongoing: still on the loom</span><span><i class="lg-done"></i>Built, live or delivered</span></div>
     <div class="swatches">
@@ -121,12 +128,25 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 </section>
 
 <section class="sec band" id="test">
+  <div class="tibeb" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="t-head">
+      <div class="t-text">
     <p class="eyebrow"><i class="kmark" data-knot data-c="onblue" aria-hidden="true"></i>Things I test</p>
-    <h2>I look for what breaks before your users do.</h2>
+    <h2>I look for what breaks <b>before your users do.</b></h2>
     <p class="lede">Real apps with real users and several user roles each. I didn't build these platforms. I tested them end to end, working with each app's developers, and checked they were ready for Google Play and the App Store.</p>
-    <ul class="how" aria-label="How I test"><li>Manual testing</li><li>Automated tests · Playwright</li><li>Performance · JMeter</li><li>Security-conscious testing</li><li>Release readiness</li></ul>
     <button class="qa-cta" type="button" data-qa-toggle>Turn on QA mode</button>
+      </div>
+      <div class="insp" data-insp>
+        <div class="stage fan n3">
+          <Shot shot={{ src: 'selam-home', kind: 'phone', alt: 'Selam Cars app' }} />
+          <Shot shot={{ src: 'lijgo-app', kind: 'phone', alt: 'LijGo parent app' }} />
+          <Shot shot={{ src: 'sanao-home', kind: 'phone', alt: 'Sanao health app' }} />
+        </div>
+        <div class="lens" aria-hidden="true"><div class="lens-glass"></div></div>
+      </div>
+    </div>
+    <ul class="how" aria-label="How I test">{how.map(([t, d, path]) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg><b>{t}</b><span>{d}</span></li>)}</ul>
     <div class="feature">
       <div class="lj-vis" data-tilt>
         <span class="lyr" style="--d:.6"><Shot shot={{ src: 'lijgo-web', kind: 'web', alt: 'LijGo website: school transport in Addis Ababa, with live GPS tracking, QR-verified handover and Fayda-checked drivers' }} /></span>
@@ -160,12 +180,13 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
       ); })}
     </div>
   </div>
+  <div class="tibeb" aria-hidden="true"></div>
 </section>
 
 <section class="sec" id="teach">
   <div class="wrap">
     <p class="eyebrow"><i class="kmark" data-knot data-c="madder" aria-hidden="true"></i>Teaching</p>
-    <h2>The best test of what you know is teaching it.</h2>
+    <h2>The best test of what you know <b>is teaching it.</b></h2>
     <div class="teach">
       <div>
         <p class="mono" style="color:var(--muted)">Founder · 2024 · Ambo, Oromia</p>
@@ -189,7 +210,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 <section class="sec" id="toolkit">
   <div class="wrap">
     <p class="eyebrow"><i class="kmark" data-knot data-c="ink" aria-hidden="true"></i>Toolkit</p>
-    <h2>The selvedge: what holds the edges together.</h2>
+    <h2>The selvedge: <b>what holds the edges together.</b></h2>
     <div class="selvedge">
       {toolkit.map((r) => <div class="row" style={`--c:var(--${r.c})`}><h3>{r.h}</h3><ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul></div>)}
     </div>
@@ -199,7 +220,7 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 <section class="sec" id="contact">
   <div class="wrap">
     <p class="eyebrow"><i class="kmark" data-knot data-c="madder" data-end aria-hidden="true"></i>Contact</p>
-    <h2>Something to build, or something that needs testing?</h2>
+    <h2>Something to build, <b>or something that needs testing?</b></h2>
     <div class="contact">
       <div>
         <p class="lede">The thread ends here. Pick it up.</p>
@@ -238,8 +259,8 @@ const bug = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 </main>
 <footer><div class="wrap"><span>© 2026 Kena Mesfin · Full-stack developer · Software QA engineer</span><a href="#top">Back to top</a></div></footer>
 
-{projects.map((p) => <template id={`tpl-${p.slug}`} data-kind={p.kind}><CaseStudy project={p} uid={`d-${p.slug}`} /></template>)}
-<dialog class="case" id="case"><div class="case-in"><div class="wrap"><div class="case-top"><span class="mono" id="case-kind"></span><button class="case-close" type="button">Close</button></div><div id="case-body"></div></div></div></dialog>
+{projects.map((p) => <template id={`tpl-${p.slug}`} data-tone={p.tone}><CaseStudy project={p} uid={`d-${p.slug}`} /></template>)}
+<dialog class="case" id="case"><button class="case-close" type="button">Close</button><div class="case-in"><div id="case-body"></div></div></dialog>
 
 <script>
   import '../scripts/main.ts';

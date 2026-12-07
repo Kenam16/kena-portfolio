@@ -1,26 +1,60 @@
 ---
-import type { Project } from '../data/projects';
+import type { Block, Project } from '../data/projects';
 import Ill from './Ill.astro';
 import Shot from './Shot.astro';
 interface Props { project: Project; uid: string; page?: boolean }
 const { project: c, uid, page = false } = Astro.props;
 const Title = page ? 'h1' : 'h2';
+
+const shots = c.blocks.flatMap((b) => b.gallery ?? []);
+const links = c.blocks.flatMap((b) => b.links ?? []);
+const hasWeb = shots.some((s) => s.kind === 'web');
+// Up to three phone screens fit whole beside the title. More than that, or wide ones, also get their own rail.
+const rail = c.blocks.find((b) => b.gallery && (hasWeb || b.gallery.length > 3));
+const stage = shots.slice(0, hasWeb ? 2 : 3);
+
+// Short blocks read as a row of text, long lists become panels. Neighbours of the same kind share a row.
+const groups: { lists: boolean; items: Block[] }[] = [];
+for (const b of c.blocks) {
+  if (b.gallery || b.links || b.ill) continue;
+  const lists = (b.list?.length ?? 0) > 3, last = groups[groups.length - 1];
+  if (last && last.lists === lists) last.items.push(b); else groups.push({ lists, items: [b] });
+}
+const span = (items: Block[], b: Block) => items.length < 2 ? 'all' : b.list!.length === Math.max(...items.map((x) => x.list!.length)) ? 'big' : 'small';
 ---
-<p class="mono">{c.cat}</p>
-<Title class="case-title" id={`title-${uid}`}>{c.title}</Title>
-<p class="lede">{c.lede}</p>
-{c.kind === 'build'
-  ? <div class="status"><span class={`bar${c.dash ? ' dash' : ''}`}><i style={`--p:${Math.round((c.progress ?? 1) * 100)}%`}></i></span><span>{c.status}</span></div>
-  : <p class="notmine">{c.notmine}</p>}
-<div class="blocks">
-  {c.blocks.map((b) => (
-    <section class={`blk ${b.size ?? ''} ${b.cols ? 'cols' : ''}`}>
-      <h3>{b.h}</h3>
-      {b.p && <p>{b.p}</p>}
-      {b.list && <ul>{b.list.map((x) => <li>{x}</li>)}</ul>}
-      {b.links && <p>{b.links.map((l, i) => <>{i > 0 && <br />}<a href={l.href} target="_blank" rel="noopener">{l.label}</a></>)}</p>}
-      {b.gallery && <div class="gal">{b.gallery.map((s) => <figure><Shot shot={s} /><figcaption>{s.alt}</figcaption></figure>)}</div>}
-      {b.ill && c.ill && <><div class="gal-ill"><Ill name={c.ill} uid={uid} /></div><p class="ill-note">Illustration, not a product screenshot.</p></>}
-    </section>
+<header class="ch">
+  <div class="wrap ch-in">
+    <div class="ch-text">
+      <p class="ch-cat">{c.cat}</p>
+      <Title class:list={['case-title', { long: c.title.length > 9 }]} id={`title-${uid}`}>{c.title}</Title>
+      <p class="ch-lede">{c.lede}</p>
+      {c.kind === 'build'
+        ? <div class="status">{(c.progress ?? 1) < 1 && <span class={`bar${c.dash ? ' dash' : ''}`}><i style={`--p:${Math.round(c.progress! * 100)}%`}></i></span>}<span>{c.status}</span></div>
+        : <p class="notmine">{c.notmine}</p>}
+      {links.length > 0 && <div class="ch-links">{links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</div>}
+    </div>
+    {c.ill
+      ? <div class="ch-ill"><span class="ill-tag">Illustration</span><Ill name={c.ill} uid={uid} /></div>
+      : <div class:list={['stage', hasWeb ? 'web' : 'fan', `n${stage.length}`]}>{stage.map((s) => <Shot shot={s} decorative={!!rail} eager={page} />)}</div>}
+  </div>
+  <div class="tibeb" aria-hidden="true"></div>
+</header>
+<div class="cb">
+  {groups.map((g, i) => (
+    <>
+      {g.lists
+        ? <div class="wrap panels">{g.items.map((b) => (
+            <section class={`panel ${span(g.items, b)}`}><h3>{b.h}</h3><ul>{b.list!.map((x) => <li>{x}</li>)}</ul></section>
+          ))}</div>
+        : <div class="wrap story">{g.items.map((b) => (
+            <section><h3>{b.h}</h3>{b.p && <p>{b.p}</p>}{b.list && <ul>{b.list.map((x) => <li>{x}</li>)}</ul>}</section>
+          ))}</div>}
+      {i === 0 && rail && (
+        <section class="rail">
+          <div class="wrap"><h3>{rail.h}</h3></div>
+          <div class="gal" tabindex="0" role="group" aria-label={rail.h}>{rail.gallery!.map((s) => <figure class={s.kind === 'web' ? 'web' : undefined}><Shot shot={s} /><figcaption>{s.alt}</figcaption></figure>)}</div>
+        </section>
+      )}
+    </>
   ))}
 </div>

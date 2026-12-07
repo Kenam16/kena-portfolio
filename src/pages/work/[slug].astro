@@ -11,14 +11,12 @@ const { p, next } = Astro.props as { p: Project; next: Project };
 const back = p.kind === 'qa' ? '/#test' : '/#build';
 ---
 <Base title={`${p.title} · Kena Mesfin`} description={p.lede} path={`/work/${p.slug}/`}>
-<div class={`case case-page${p.kind === 'qa' ? ' qa' : ''}`}>
-  <div class="wrap">
-    <div class="case-top"><a class="logo" href="/">Kena Mesfin</a><a class="case-close" href={back}>{p.kind === 'qa' ? 'All test work' : 'All projects'}</a></div>
+<div class="case case-page" data-tone={p.tone}>
+    <div class="case-top wrap"><a class="logo" href="/">Kena Mesfin</a><a class="case-close" href={back}>{p.kind === 'qa' ? 'All test work' : 'All projects'}</a></div>
     <main><CaseStudy project={p} uid={`p-${p.slug}`} page /></main>
-    <nav class="case-next" aria-label="More work">
-      <a href={`/work/${next.slug}/`}><span class="mono">Next · {next.kind === 'qa' ? 'Things I test' : 'Things I build'}</span><b>{next.title}</b></a>
-      <a href="/#contact"><span class="mono">Work with me</span><b>{person.email}</b></a>
+    <nav class="case-next wrap" aria-label="More work">
+      <a href={`/work/${next.slug}/`} data-tone={next.tone}><span class="mono">Next · {next.kind === 'qa' ? 'Things I test' : 'Things I build'}</span><b>{next.title}</b></a>
+      <a href="/#contact"><span class="mono">Work with me</span><b class="em">{person.email}</b></a>
     </nav>
-  </div>
 </div>
 </Base>
