@@ -8,6 +8,8 @@
   --padl:clamp(56px,7vw,104px); --lane:24px; --max:1240px; --gap:200px;
 }
 @media (max-width:700px){:root{--padl:44px;--lane:17px}}
+/* phones, upright or sideways: a slightly darker ground */
+@media (max-width:700px),(pointer:coarse) and (max-height:500px){:root{--ground:#cfd2cf;--cloth:#c0c4c1;--muted:#3b4360;--warp:#929aa2;--line:#aab0ac;--madder:#b81f46}}
 
 *{box-sizing:border-box}
 body{margin:0}
