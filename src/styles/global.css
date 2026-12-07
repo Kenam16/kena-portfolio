@@ -1,7 +1,7 @@
 /* Layout: a left "lane" gutter carries one continuous thread from the woven hero to the contact form; content sits right of it. The journey pulls the thread into the centre. */
 :root{
   color-scheme:only light;
-  --ground:#eef0ec; --cloth:#e3e6df; --ink:#1c2452; --muted:#4e5675; --warp:#b4bac0; --line:#cdd1ca;
+  --ground:#dee0dd; --cloth:#d0d3d0; --ink:#1c2452; --muted:#444c6b; --warp:#a2a9b0; --line:#bbbfbc;
   --madder:#c7264f; --saffron:#dc9a0c; --leaf:#1d7f63; --blue:#14735a; --onblue:#f4f7ff;
   --sky:#dbe5ea; --soil:#a8744c; --skin:#7a4a2e; --skin2:#a8693f; --paper:#ffffff; --frame:#151a33;
   --f:"Montserrat Alternates","Noto Sans Ethiopic",Ebrima,Nyala,system-ui,sans-serif;
@@ -223,7 +223,7 @@ h3{font:800 clamp(1.2rem,1.9vw,1.5rem)/1.2 var(--f);letter-spacing:-.025em;text-
 .how svg{width:34px;height:34px;fill:none;stroke:#f2b02c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.4rem}
 .how b{font:800 1.12rem/1.2 var(--f);letter-spacing:-.02em}
 .how span{font-size:.92rem;line-height:1.5;color:#cfe3da}
-.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,3.5vw,3rem);margin-top:clamp(2rem,5vw,3.5rem);background:#eef0ec;color:#1c2452;border-radius:28px;padding:clamp(1.1rem,3.4vw,3rem)}
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,3.5vw,3rem);margin-top:clamp(2rem,5vw,3.5rem);background:var(--ground);color:#1c2452;border-radius:28px;padding:clamp(1.1rem,3.4vw,3rem)}
 .feature>div{min-width:0;display:flex;flex-direction:column;gap:1rem}
 .feature :focus-visible{outline-color:#a81c42}
 .lj-vis{grid-column:1/-1;position:relative;padding-right:clamp(70px,16%,190px);padding-bottom:clamp(20px,4vw,48px)}
