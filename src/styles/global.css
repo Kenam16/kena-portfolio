@@ -1,13 +1,12 @@
 /* Layout: a left "lane" gutter carries one continuous thread from the woven hero to the contact form; content sits right of it. The journey pulls the thread into the centre. */
 :root{
+  color-scheme:only light;
   --ground:#eef0ec; --cloth:#e3e6df; --ink:#1c2452; --muted:#4e5675; --warp:#b4bac0; --line:#cdd1ca;
   --madder:#c7264f; --saffron:#dc9a0c; --leaf:#1d7f63; --blue:#14735a; --onblue:#f4f7ff;
   --sky:#dbe5ea; --soil:#a8744c; --skin:#7a4a2e; --skin2:#a8693f; --paper:#ffffff; --frame:#151a33;
   --f:"Montserrat Alternates","Noto Sans Ethiopic",Ebrima,Nyala,system-ui,sans-serif;
   --padl:clamp(56px,7vw,104px); --lane:24px; --max:1240px; --gap:200px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#11163a;--cloth:#181e49;--ink:#eceee6;--muted:#a8aecd;--warp:#2d3569;--line:#2b3266;--madder:#ec5b7a;--saffron:#f2b632;--leaf:#46b690;--blue:#1b8267;--onblue:#f4f7ff;--sky:#222a5e;--soil:#8d5f3e;--paper:#eef0f6;--frame:#05071a;color-scheme:dark}}
-:root[data-theme="dark"]{--ground:#11163a;--cloth:#181e49;--ink:#eceee6;--muted:#a8aecd;--warp:#2d3569;--line:#2b3266;--madder:#ec5b7a;--saffron:#f2b632;--leaf:#46b690;--blue:#1b8267;--onblue:#f4f7ff;--sky:#222a5e;--soil:#8d5f3e;--paper:#eef0f6;--frame:#05071a;color-scheme:dark}
 @media (max-width:700px){:root{--padl:44px;--lane:17px}}
 
 *{box-sizing:border-box}

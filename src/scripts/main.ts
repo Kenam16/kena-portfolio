@@ -11,14 +11,12 @@ if (FINE) document.body.classList.add('fine');
 
 /* ---------- theme tokens for canvas ---------- */
 const T: any = {};
-const themeFns = [];
 function readTokens() {
   const cs = getComputedStyle(document.documentElement);
   for (const k of ['ground', 'ink', 'warp', 'madder', 'saffron', 'leaf', 'onblue', 'blue']) T[k] = cs.getPropertyValue('--' + k).trim();
   T.pal = [T.ink, T.madder, T.saffron, T.leaf];
 }
 readTokens();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTokens(); themeFns.forEach((f) => f()); });
 
 /* ---------- shared loop, paused off screen ---------- */
 const tasks = new Set();
@@ -199,7 +197,6 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
   let rt = 0; const relayout = () => { clearTimeout(rt); rt = setTimeout(layout, 120); };
   addEventListener('resize', relayout); new ResizeObserver(relayout).observe(document.body);
   document.fonts?.ready.then(layout);
-  themeFns.push(() => (lastSy = -1));
   layout(); tasks.add({ always: true, frame });
 })();
 
