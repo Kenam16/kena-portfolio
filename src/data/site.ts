@@ -28,8 +28,8 @@ export const journey = [
 ];
 
 export const toolkit = [
-  { h: 'Build', c: 'saffron', tags: ['TypeScript', 'JavaScript', 'React', 'Responsive UI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Supabase', 'Next.js', 'React Native', 'Python · Flask', 'SQLite', 'Capacitor', 'Telegram bots', 'Java Swing'] },
-  { h: 'Cloud and DevOps', c: 'saffron', tags: ['AWS', 'Docker', 'CI/CD', 'Vercel'] },
+  { h: 'Build', c: 'saffron', tags: ['TypeScript', 'JavaScript', 'React', 'Responsive UI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Supabase', 'Next.js', 'React Native', 'Python · Flask', 'SQLite', 'Capacitor', 'Telegram bots', 'PWA', 'Java Swing'] },
+  { h: 'Cloud and DevOps', c: 'saffron', tags: ['AWS', 'Docker', 'CI/CD', 'Vercel', 'Cloudflare'] },
   { h: 'Test', c: 'leaf', tags: ['Playwright', 'JMeter', 'Functional', 'Regression', 'End-to-end', 'Performance', 'Security', 'Release testing', 'Test planning', 'Bug reporting'] },
   { h: 'AI and data', c: 'ink', tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'AI training data evaluation'] },
   { h: 'Languages', c: 'ink', tags: ['TypeScript', 'JavaScript', 'Python', 'C++', 'Java'] },

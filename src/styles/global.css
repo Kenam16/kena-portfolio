@@ -115,6 +115,10 @@ h3{font:800 clamp(1.3rem,2.1vw,1.7rem)/1.08 var(--f-display);letter-spacing:-.02
 .viz.shots .lyr{height:100%}
 .viz.shots .lyr:first-child .phone{transform:rotate(-6deg) translateY(4%)}
 .viz.shots .lyr:last-child .phone{transform:rotate(5deg)}
+.viz.shots.many{padding-block:20px;gap:5%}
+.viz.shots.many .lyr:nth-child(2) .phone{transform:rotate(-2deg) translateY(-3%)}
+.viz.shots.many .lyr:nth-child(3) .phone{transform:rotate(3deg) translateY(4%)}
+@media (max-width:760px){.viz.shots.many .lyr:nth-child(n+3){display:none}}
 .viz.shots:has(.browser){padding-block:24px}
 .viz.shots .browser{height:100%;width:fit-content}
 .viz.shots .browser img{height:calc(100% - 21px);width:auto;max-width:none}
