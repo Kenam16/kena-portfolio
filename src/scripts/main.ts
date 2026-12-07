@@ -55,19 +55,19 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
 /* ---------- hero: the woven name ---------- */
 (function () {
   const el = $('.hero'), cv = $('canvas', el), g = cv.getContext('2d');
-  const FAM = '"Montserrat Alternates",system-ui,sans-serif';
+  const FAM = '"Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif';
   let w = 0, h = 0, sp = 10, rh = 6, cols = 0, rows = 0, th = [], cells = [[], [], [], []], reveal = RM ? 1 : 0, ghost = -0.3, acc = 0;
   const P = { x: 0, y: 0, in: false };
   function build() {
     [w, h] = fit(cv); if (!w) return;
-    sp = clamp(w / 124, 5, 12); cols = Math.floor(w / sp); sp = w / cols; rh = sp * 0.6; rows = Math.floor(h / rh);
+    sp = clamp(w / 100, 6.5, 12); cols = Math.floor(w / sp); sp = w / cols; rh = sp * 0.6; rows = Math.floor(h / rh);
     th = Array.from({ length: cols }, (_, i) => ({ x: (i + 0.5) * sp, d: 0, v: 0, dd: 0, py: h * 0.45, grab: false, side: 0 }));
     const oc = document.createElement('canvas'); oc.width = cols; oc.height = rows;
     const o = oc.getContext('2d', { willReadFrequently: true });
     o.setTransform(1 / sp, 0, 0, 1 / rh, 0, 0); o.font = '800 100px ' + FAM;
-    const fs = Math.min(100 * (w * 0.86) / o.measureText('Mesfin').width, h * 0.3);
+    const fs = Math.min(100 * (w * 0.86) / o.measureText('MESFIN').width, h * 0.27);
     o.font = `800 ${fs}px ${FAM}`; o.textAlign = 'center';
-    const b1 = h * 0.385 - 0.12 * fs; o.fillText('Kena', w / 2, b1); o.fillText('Mesfin', w / 2, b1 + 0.9 * fs);
+    const b1 = h * 0.37 - 0.11 * fs; o.fillText('KENA', w / 2, b1); o.fillText('MESFIN', w / 2, b1 + 0.94 * fs);
     const d = o.getImageData(0, 0, cols, rows).data; cells = [[], [], [], []];
     const half = Math.max(2, Math.round(rows * 0.026)), bn = half * 2 + 1, b0 = Math.round(rows * 0.705) - half;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -114,7 +114,8 @@ $$('.file').forEach((el) => tilt(el, $('.thumbs', el)));
   el.addEventListener('pointermove', pos); el.addEventListener('pointerdown', pos);
   el.addEventListener('pointerleave', () => (P.in = false)); el.addEventListener('pointercancel', () => (P.in = false));
   new ResizeObserver(build).observe(el);
-  document.fonts?.ready.then(build);
+  // Only the woven name uses this font, so the page itself never asks for it.
+  document.fonts?.load('800 100px "Bricolage Grotesque Variable"', 'KENA MESFIN').then(build, build);
   register(el, { frame });
 })();
 
